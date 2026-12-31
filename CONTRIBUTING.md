@@ -93,6 +93,6 @@
    git push origin v1.0.1
    ```
 3. **自动化双轨分发**：
-   - **NPM 注册表**：利用 `NPM_TOKEN` 与 GitHub OIDC 原生签发不可篡改的 `--provenance` 软件供应链溯源凭证，自动发布 `@atengk/mcp-server-s3`；
+   - **NPM 注册表**：通过 [npm Trusted Publishing (OIDC)](https://docs.npmjs.com/trusted-publishers) 无密钥鉴权并签发不可篡改的 `--provenance` 软件供应链溯源凭证，自动发布 `@atengk/mcp-server-s3`（无需 `NPM_TOKEN` Secret）；
    - **GitHub Release**：基于 `.cliff.toml` 动态生成增量 Release Notes，并挂载 `dist/` 单文件产物作为附件；
    - **GHCR Docker 镜像**：自动构建 `linux/amd64` 与 `linux/arm64` 双架构轻量容器镜像并发布至 `ghcr.io/atengk/mcp-server-s3`。

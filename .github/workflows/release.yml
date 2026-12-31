@@ -29,12 +29,11 @@ jobs:
         with:
           version: 9
 
-      - name: 配置 Node.js 运行环境
+      - name: 配置 Node.js 24 运行环境
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: "pnpm"
-          registry-url: "https://registry.npmjs.org/"
 
       - name: 完整安装项目依赖
         run: pnpm install --frozen-lockfile || pnpm install
@@ -57,16 +56,15 @@ jobs:
         env:
           OUTPUT: CHANGELOG_RELEASE.md
 
-      - name: 发布至 NPM 公共注册表 (带 SLSA Provenance 供应链防伪凭据)
+      - name: 发布至 NPM 公共注册表 (OIDC Trusted Publishing + SLSA Provenance)
         run: |
+          echo "node=$(node -v) npm=$(npm -v) pnpm=$(pnpm -v)"
           CURRENT_VERSION=$(node -p "require('./package.json').version")
           if npm view "@atengk/mcp-server-s3@${CURRENT_VERSION}" version > /dev/null 2>&1; then
             echo "版本 ${CURRENT_VERSION} 已存在于 NPM 注册表，自动跳过重复发布"
           else
             npm publish --access public --provenance
           fi
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       - name: 创建 GitHub Release 并挂载发布内容
         uses: softprops/action-gh-release@v2
